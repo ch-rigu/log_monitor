@@ -1,0 +1,49 @@
+# log_monitor configuration
+#
+# Each "server" is an SSH target. Each "log" picks a server and a file path.
+# The TUI shows one pane per log entry.
+
+servers:
+  prod-web:
+    host: 192.168.1.10
+    port: 22
+    user: deploy
+    # Path a tu llave privada. Si tiene passphrase:
+    #   - Si ssh-agent la tiene cargada (ssh-add), se usa el agent.
+    #   - Si no, la app te pide la passphrase al iniciar.
+    key: ~/.ssh/id_rsa
+
+  prod-db:
+    host: db.example.com
+    user: ubuntu
+    key: ~/.ssh/id_rsa
+
+logs:
+  - label: nginx access
+    server: prod-web
+    path: /var/log/nginx/access.log
+    color: "#7FBBFF"
+
+  - label: nginx error
+    server: prod-web
+    path: /var/log/nginx/error.log
+    color: "#FF7F7F"
+
+  - label: app log
+    server: prod-web
+    path: /var/log/app/app.log
+    color: "#A0FFA0"
+
+  - label: postgres
+    server: prod-db
+    path: /var/log/postgresql/postgresql.log
+    color: "#FFD27F"
+
+# Layout:
+#   columns  → un panel por columna, lado a lado (pantalla ultrawide)
+#   rows     → un panel por fila, apilados hacia abajo (pantalla alta o full-width)
+#   grid     → grilla balanceada (NxN aprox.)
+layout: rows
+
+# Líneas máximas a mantener en memoria por pane.
+buffer_lines: 2000
